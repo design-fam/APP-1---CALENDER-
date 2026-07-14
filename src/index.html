@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+<title>Daily Job Tracker</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">🗓️</span>
+        <div>
+          <h1>Daily Job Tracker</h1>
+          <p id="todayLabel" class="subtitle"></p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="stat-pill" id="statPill">0 / 0 done today</div>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="calendar-panel">
+        <div class="calendar-header">
+          <button class="nav-btn" id="prevMonthBtn">‹</button>
+          <h2 id="monthLabel"></h2>
+          <button class="nav-btn" id="nextMonthBtn">›</button>
+          <button class="today-btn" id="todayBtn">Today</button>
+        </div>
+        <div class="weekday-row">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="day-panel">
+        <div class="day-panel-header">
+          <div>
+            <h2 id="selectedDayLabel"></h2>
+            <p class="subtitle" id="selectedDayCount"></p>
+          </div>
+          <button class="primary-btn" id="addJobBtn">+ Add job</button>
+        </div>
+        <ul class="job-list" id="jobList"></ul>
+
+        <div class="upcoming">
+          <h3>Upcoming reminders</h3>
+          <ul class="upcoming-list" id="upcomingList"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add/Edit job modal -->
+  <div class="modal-overlay" id="jobModalOverlay" hidden>
+    <form class="modal" id="jobForm">
+      <h2 id="jobModalTitle">Add job</h2>
+      <input type="hidden" id="jobId" />
+
+      <label>Title
+        <input type="text" id="jobTitle" required maxlength="120" placeholder="e.g. Submit weekly report" />
+      </label>
+
+      <label>Notes
+        <textarea id="jobNotes" rows="3" maxlength="500" placeholder="Optional details"></textarea>
+      </label>
+
+      <div class="field-row">
+        <label>Date
+          <input type="date" id="jobDate" required />
+        </label>
+        <label>Time
+          <input type="time" id="jobTime" />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label>Repeat
+          <select id="jobRepeat">
+            <option value="none">Does not repeat</option>
+            <option value="daily">Every day</option>
+            <option value="weekly">Every week</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="jobStatus">
+            <option value="todo">To do</option>
+            <option value="in-progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="jobAlarmEnabled" />
+        Ring an alarm at the scheduled time
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="danger-btn" id="deleteJobBtn" hidden>Delete</button>
+        <div class="modal-actions-right">
+          <button type="button" class="ghost-btn" id="cancelJobBtn">Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Alarm ringing overlay -->
+  <div class="alarm-overlay" id="alarmOverlay" hidden>
+    <div class="alarm-card">
+      <div class="alarm-bell">🔔</div>
+      <h2 id="alarmTitle">Reminder</h2>
+      <p id="alarmBody"></p>
+      <div class="alarm-actions">
+        <button class="ghost-btn" id="alarmSnooze5">Snooze 5m</button>
+        <button class="ghost-btn" id="alarmSnooze10">Snooze 10m</button>
+        <button class="primary-btn" id="alarmDismiss">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings modal -->
+  <div class="modal-overlay" id="settingsModalOverlay" hidden>
+    <div class="modal">
+      <h2>Settings</h2>
+      <label class="checkbox-row">
+        <input type="checkbox" id="launchAtStartupToggle" />
+        Launch Daily Job Tracker when Windows starts
+      </label>
+      <label class="checkbox-row">
+        <input type="checkbox" id="soundEnabledToggle" />
+        Play alarm sound
+      </label>
+      <div class="modal-actions">
+        <div class="modal-actions-right">
+          <button type="button" class="primary-btn" id="closeSettingsBtn">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
