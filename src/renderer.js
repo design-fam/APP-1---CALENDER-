@@ -201,6 +201,7 @@
       check.addEventListener('click', (e) => {
         e.stopPropagation();
         job.status = job.status === 'done' ? 'todo' : 'done';
+        if (job.status === 'done' && activeAlarmJob && activeAlarmJob.id === job.id) hideAlarm();
         persistJobs();
         renderAll();
       });
@@ -342,6 +343,9 @@
 
     if (id) {
       jobs = jobs.map((j) => (j.id === id ? payload : j));
+      if (activeAlarmJob && activeAlarmJob.id === id && (payload.status === 'done' || !payload.alarmEnabled)) {
+        hideAlarm();
+      }
     } else {
       jobs.push(payload);
     }
@@ -359,6 +363,7 @@
   $('deleteJobBtn').addEventListener('click', () => {
     const id = els.jobId.value;
     if (!id) return;
+    if (activeAlarmJob && activeAlarmJob.id === id) hideAlarm();
     jobs = jobs.filter((j) => j.id !== id);
     persistJobs();
     closeJobModal();
