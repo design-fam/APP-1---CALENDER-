@@ -241,6 +241,8 @@ button, input, textarea, select { font-family: inherit; font-size: inherit; colo
 .upcoming-item:last-child { border-bottom: none; }
 .upcoming-when { color: var(--amber); }
 
+.modal-overlay[hidden], .alarm-overlay[hidden] { display: none; }
+
 .modal-overlay, .alarm-overlay {
   position: fixed;
   inset: 0;
